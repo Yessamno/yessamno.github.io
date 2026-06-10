@@ -1,0 +1,42 @@
+---
+---
+
+@charset "utf-8";
+
+/* ==========================================================================
+   Custom palette overrides
+   Muted Olive #B6D094 / Sandy Clay #E1AA7D / Toasted Almond #BE8A60
+   Wine Plum #6A2E35 / Shadow Grey #2E2836
+   ========================================================================== */
+
+// Base page
+$background-color: #FBF6F0;
+$text-color: #2E2836;
+
+// Links
+$link-color: #6A2E35;
+$link-color-hover: #2E2836;
+$link-color-visited: mix(#fff, $link-color, 20%);
+
+// Primary accent (drives masthead background, buttons, focus states)
+$primary-color: #6A2E35;
+
+// Masthead / nav (dark plum background, warm light text)
+$masthead-link-color: #E1AA7D;
+$masthead-link-color-hover: #B6D094;
+$navicon-link-color-hover: #E1AA7D;
+
+// Borders, code blocks, forms, footer — light warm tints
+$border-color: mix(#fff, #BE8A60, 75%);
+$code-background-color: mix(#fff, #B6D094, 92%);
+$form-background-color: mix(#fff, #BE8A60, 90%);
+$footer-background-color: mix(#fff, #BE8A60, 92%);
+
+// Notice colors
+$success-color: #B6D094;
+$warning-color: #E1AA7D;
+$danger-color: #6A2E35;
+$info-color: #BE8A60;
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
+@import "minimal-mistakes";

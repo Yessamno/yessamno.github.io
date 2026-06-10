@@ -13,10 +13,10 @@ author_profile: true
             theme: {
                 extend: {
                     colors: {
-                        terracotta: '#D97D55',
-                        cream: '#F4E9D7',
-                        sage: '#B8C4A9',
-                        teal: '#6FA4AF',
+                        terracotta: '#BE8A60',
+                        cream: '#FBF6F0',
+                        sage: '#B6D094',
+                        teal: '#6A2E35',
                     }
                 }
             }
@@ -30,7 +30,7 @@ author_profile: true
             transform: translateX(-50%);
             width: 4px;
             height: 100%;
-            background: linear-gradient(to bottom, #6FA4AF, #B8C4A9, #D97D55);
+            background: linear-gradient(to bottom, #6A2E35, #B6D094, #BE8A60);
             z-index: 0;
         }
         .timeline-dot {
@@ -39,11 +39,11 @@ author_profile: true
             transform: translateX(-50%);
             width: 20px;
             height: 20px;
-            background-color: #D97D55;
-            border: 4px solid #F4E9D7;
+            background-color: #BE8A60;
+            border: 4px solid #FBF6F0;
             border-radius: 50%;
             z-index: 10;
-            box-shadow: 0 0 0 4px #6FA4AF;
+            box-shadow: 0 0 0 4px #6A2E35;
         }
         /* Animation */
         .timeline-item {
@@ -76,11 +76,11 @@ author_profile: true
         /*    background: #F4E9D7;*/
         /*}*/
         ::-webkit-scrollbar-thumb {
-            background: #D97D55;
+            background: #BE8A60;
             border-radius: 5px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #6FA4AF;
+            background: #6A2E35;
         }
     </style>
 </head>

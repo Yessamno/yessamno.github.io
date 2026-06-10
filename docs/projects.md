@@ -9,35 +9,40 @@ permalink: /projects/
 
 <style>
     .project-card {
-        border: 1px solid #ddd;
+        border: 1px solid #EFE0D2;
+        background: #FBF6F0;
         padding: 20px;
         margin-bottom: 20px;
         border-radius: 8px;
-        transition: box-shadow 0.2s;
+        transition: box-shadow 0.2s, transform 0.2s;
     }
     .project-card:hover {
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        box-shadow: 0 4px 12px rgba(106, 46, 53, 0.15);
+        transform: translateY(-2px);
     }
     .project-card h3 {
         margin-top: 0;
+        color: #2E2836;
     }
     .project-link {
         display: inline-block;
         margin-top: 10px;
         padding: 8px 16px;
-        background: #0079b8;
+        background: #BE8A60;
         color: white;
         border-radius: 4px;
         text-decoration: none;
+        transition: background 0.2s;
     }
     .project-link:hover {
-        background: #005f8e;
+        background: #6A2E35;
         color: white;
     }
     .project-language {
         display: inline-block;
         padding: 2px 8px;
-        background: #f1f1f1;
+        background: #B6D094;
+        color: #2E2836;
         border-radius: 12px;
         font-size: 0.8em;
         margin-bottom: 8px;
@@ -48,7 +53,7 @@ permalink: /projects/
         object-fit: cover;
         border-radius: 4px;
         margin-bottom: 15px;
-        background: #eee;
+        background: #EFE0D2;
     }
     }
 </style>
