@@ -40,3 +40,57 @@ $info-color: #BE8A60;
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
 @import "minimal-mistakes";
+
+/* ==========================================================================
+   Site-wide accents — header, nav, sidebar, footer, background
+   ========================================================================== */
+
+body {
+  background-color: #FBF6F0;
+}
+
+// Header / top nav: dark plum bar with warm light text
+.masthead,
+.greedy-nav {
+  background-color: #6A2E35;
+}
+
+.masthead {
+  border-bottom: 0;
+}
+
+.greedy-nav .hidden-links {
+  background: #6A2E35;
+
+  &::after {
+    border-color: #6A2E35 transparent;
+  }
+}
+
+// Sidebar / author profile: soft sandy-clay card
+.sidebar {
+  background-color: mix(#fff, #E1AA7D, 78%);
+  border-radius: $border-radius;
+  padding: 1em;
+}
+
+// Footer: shadow grey bar with warm light text & links
+.page__footer {
+  background-color: #2E2836;
+  color: #FBF6F0;
+
+  a {
+    color: #E1AA7D;
+
+    &:hover {
+      color: #B6D094;
+    }
+  }
+
+  .fas,
+  .fab,
+  .far,
+  .fal {
+    color: #B6D094;
+  }
+}
