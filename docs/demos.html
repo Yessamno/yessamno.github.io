@@ -8,9 +8,15 @@ author_profile: true
 {% include demo-styles.html %}
 
 <style>
-  .demo-jump { display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 2.5rem; }
-  .demo-jump a { font-size:.8em; font-weight:700; text-decoration:none; padding:.45em 1em; border-radius:999px; background:#EFE3D6; color:#2E2836; }
-  .demo-jump a:hover { background:#E1AA7D; }
+  .demo-picker { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; margin:0 0 2rem; }
+  .demo-picker label { font-weight:700; font-size:.85em; color:#2E2836; }
+  .demo-picker select { font:600 .9em system-ui, sans-serif; color:#2E2836; background:#fff; border:2px solid #E1AA7D; border-radius:999px; padding:.6em 2.4em .6em 1.1em; cursor:pointer; min-width:min(100%, 360px);
+    appearance:none; -webkit-appearance:none; background-image:linear-gradient(45deg, transparent 50%, #6A2E35 50%), linear-gradient(135deg, #6A2E35 50%, transparent 50%);
+    background-position:calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size:6px 6px; background-repeat:no-repeat; }
+  .demo-picker select:focus { outline:none; border-color:#6A2E35; box-shadow:0 0 0 3px rgba(106,46,53,.15); }
+  .demos-js .demo { display:none; }
+  .demos-js .demo.active { display:block; animation:demoIn .35s ease; }
+  @keyframes demoIn { from { opacity:0; transform:translateY(10px); } }
   .demo-head { background:#6A2E35; color:#FBF6F0; border-radius:20px; padding:1.6rem 1.8rem; margin:0 0 .5rem; }
   .demo-head .tag { display:inline-block; font-size:.7em; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#2E2836; background:#B6D094; padding:.25em .8em; border-radius:999px; margin:0 .3em .5em 0; }
   .demo-head h2 { color:#FBF6F0; border:0; margin:.2em 0 .3em; }
@@ -20,10 +26,15 @@ author_profile: true
 
 <p>Interactive demos of code I've written. Each one lets you see the problem, run the tests, and read the code.</p>
 
-<div class="demo-jump">
-  <a href="#aoc-2025-day-1">Advent of Code 2025 · Day 1 (safe dial)</a>
-  <a href="#aoc-2022-day-2">Advent of Code 2022 · Day 2 (rock paper scissors)</a>
+<div class="demo-picker">
+  <label for="demo-select">Choose a demo</label>
+  <select id="demo-select">
+    <option value="aoc-2025-day-1">Advent of Code 2025 · Day 1: Safe dial</option>
+    <option value="aoc-2022-day-2">Advent of Code 2022 · Day 2: Rock paper scissors</option>
+  </select>
 </div>
+
+<div id="demo-list">
 
 <div class="demo" id="aoc-2025-day-1">
   <div class="demo-head">
@@ -43,5 +54,24 @@ author_profile: true
   {% include aoc-2022-day2.html %}
 </div>
 
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-java.min.js"></script>
+<script>
+  (function () {
+    var list = document.getElementById('demo-list'), sel = document.getElementById('demo-select');
+    var demos = list.querySelectorAll('.demo');
+    list.classList.add('demos-js');
+    function show(id, push) {
+      var found = false;
+      demos.forEach(function (d) { var on = d.id === id; d.classList.toggle('active', on); if (on) found = true; });
+      if (!found) { demos[0].classList.add('active'); id = demos[0].id; }
+      sel.value = id;
+      if (push) history.replaceState(null, '', '#' + id);
+    }
+    sel.addEventListener('change', function () { show(sel.value, true); });
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
+    show(location.hash.slice(1) || sel.value, false);
+  })();
+</script>
