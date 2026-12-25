@@ -94,3 +94,84 @@ body {
     color: #B6D094;
   }
 }
+
+/* ==========================================================================
+   Mobile navigation
+   ========================================================================== */
+
+// The theme draws the menu icon in $primary-color, the same plum as the bar,
+// which made it invisible. Use the sandy accent instead.
+.navicon,
+.navicon::before,
+.navicon::after {
+  background: #E1AA7D;
+}
+
+// Overflow dropdown (tablet widths): plum panel with warm links
+.greedy-nav .hidden-links {
+  background: #6A2E35;
+  border-color: #6A2E35;
+
+  &::before { border-color: #6A2E35 transparent; }
+
+  li { border-bottom-color: rgba(225, 170, 125, 0.25); }
+
+  a {
+    color: #E1AA7D;
+
+    &:hover {
+      color: #B6D094;
+      background: mix(#000, #6A2E35, 20%);
+    }
+  }
+}
+
+// Phones: site title on the first row, every nav link on a second row,
+// so the whole menu is always visible without a hamburger button.
+@media (max-width: 767px) {
+  .greedy-nav {
+    flex-wrap: wrap;
+    padding-bottom: 0.35rem;
+
+    .site-title {
+      flex-basis: 100%;
+      padding: 0.55rem 0 0.15rem;
+    }
+
+    // the theme's script moves links that "don't fit" into .hidden-links;
+    // show that list as a normal row instead of a dropdown
+    .hidden-links,
+    .hidden-links.hidden {
+      display: flex !important;
+      visibility: visible !important;
+      flex-wrap: wrap;
+      flex-basis: 100%;
+      order: 2;
+      position: static;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+
+      &::before,
+      &::after { display: none; }
+
+      li { border: 0; }
+
+      a {
+        margin: 0;
+        padding: 0.45rem 1.1rem 0.45rem 0;
+        font-size: 0.85em;
+        color: #E1AA7D;
+
+        &:hover { background: transparent; color: #B6D094; }
+      }
+    }
+
+    .visible-links { order: 3; }
+
+    .greedy-nav__toggle { display: none !important; }
+  }
+}
