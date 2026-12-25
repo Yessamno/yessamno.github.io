@@ -5,7 +5,12 @@ permalink: /demos/
 author_profile: true
 ---
 
+{% include demo-styles.html %}
+
 <style>
+  .demo-jump { display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 2.5rem; }
+  .demo-jump a { font-size:.8em; font-weight:700; text-decoration:none; padding:.45em 1em; border-radius:999px; background:#EFE3D6; color:#2E2836; }
+  .demo-jump a:hover { background:#E1AA7D; }
   .demo-head { background:#6A2E35; color:#FBF6F0; border-radius:20px; padding:1.6rem 1.8rem; margin:0 0 .5rem; }
   .demo-head .tag { display:inline-block; font-size:.7em; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#2E2836; background:#B6D094; padding:.25em .8em; border-radius:999px; margin:0 .3em .5em 0; }
   .demo-head h2 { color:#FBF6F0; border:0; margin:.2em 0 .3em; }
@@ -15,6 +20,11 @@ author_profile: true
 
 <p>Interactive demos of code I've written. Each one lets you see the problem, run the tests, and read the code.</p>
 
+<div class="demo-jump">
+  <a href="#aoc-2025-day-1">Advent of Code 2025 · Day 1 (safe dial)</a>
+  <a href="#aoc-2022-day-2">Advent of Code 2022 · Day 2 (rock paper scissors)</a>
+</div>
+
 <div class="demo" id="aoc-2025-day-1">
   <div class="demo-head">
     <span class="tag">Java</span><span class="tag">Test-driven development</span>
@@ -23,3 +33,15 @@ author_profile: true
   </div>
   {% include aoc-day1.html %}
 </div>
+
+<div class="demo" id="aoc-2022-day-2">
+  <div class="demo-head">
+    <span class="tag">Java</span><span class="tag">Test-driven development</span>
+    <h2>Advent of Code 2022 · Day 2</h2>
+    <p>A rock-paper-scissors tournament scorer, built test-first, using JUnit 5 and AssertJ.</p>
+  </div>
+  {% include aoc-2022-day2.html %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-java.min.js"></script>
